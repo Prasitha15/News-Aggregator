@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h2>News Feed</h2>
+<a href="/logout/">Logout</a>
+
+<form method="GET">
+  <input type="text" name="search" placeholder="Search articles...">
+  <select name="category">
+    <option value="">All</option>
+    <option value="Politics">Politics</option>
+    <option value="Sports">Sports</option>
+    <option value="Technology">Technology</option>
+    <option value="Health">Health</option>
+    <option value="Entertainment">Entertainment</option>
+  </select>
+  <button type="submit">Apply</button>
+</form>
+
+{% for a in articles %}
+  <div class="card">
+    <h4>{{ a.title }}</h4>
+    <p>{{ a.description|truncatechars:120 }}</p>
+
+    <p><b>Category:</b> {{ a.category }}</p>
+    <a href="{% url 'article_detail' a.id %}">Read More</a><br>
+
+    <small>
+      Author: {{ a.author.username }} |
+      {{ a.created_at|date:"d M Y" }}
+    </small>
+  </div>
+  <hr>
+{% empty %}
+  <p>No articles found.</p>
+{% endfor %}
+
+</body>
+</html>

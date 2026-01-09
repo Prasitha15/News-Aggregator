@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ article.title }}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<a href="javascript:history.back()">← Back</a>
+
+<h2>{{ article.title }}</h2>
+
+<p><b>Category:</b> {{ article.category }}</p>
+<p><b>Author:</b> {{ article.author.username }}</p>
+<p><b>Published:</b> {{ article.created_at|date:"d M Y, H:i" }}</p>
+
+{% if article.image %}
+  <img src="{{ article.image.url }}" width="300">
+{% endif %}
+
+<p>{{ article.description }}</p>
+
+{% if article.pdf %}
+  <p><a href="{{ article.pdf.url }}" target="_blank">Download PDF</a></p>
+{% endif %}
+
+{% if article.reference_link %}
+  <p><a href="{{ article.reference_link }}" target="_blank">Reference Link</a></p>
+{% endif %}
+
+<p class="disclaimer">
+  Disclaimer: Content is admin-published and for informational purposes only.
+</p>
+
+</body>
+</html>
